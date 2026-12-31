@@ -1,0 +1,52 @@
+# Teleion Craft Library
+
+Tested parts for making 3D that doesn't look like stacked boxes: aircraft skin, car paint, wet roads, vehicle physics, whole jets, a quality gate and fair side-by-side films.
+
+![Apex jet](previews/apex-jet.png)
+
+[Open the gallery](https://thataitechguy.github.io/teleion-craft-library/gallery.html)
+
+## Find what you need
+
+```bash
+python3 search.py wet road reflections
+python3 search.py --json aircraft titanium     # for scripts and AI agents
+```
+
+`catalog.json` lists every module with a line of code to start from. It also points to modules in our other repositories.
+
+## Stop blocky models
+
+```js
+import { inspect } from './modules/blocky-gate.js';
+const { pass, score, faults } = inspect(model);
+// "100% of the surface is plain boxes. Bevel, loft or replace them."
+```
+
+A car made of six boxes scores 0. The Apex jet scores 100. **The gate can be fooled.** It gave 85 to our own GT coupe, which has a floating roof, so that model sits in `needs-work`. Always look at the model yourself.
+
+## Make a fair side by side
+
+Both halves share one camera, one clock and one crop, and only one thing may differ. The checker refuses anything else.
+
+```bash
+python3 format/check.py format/three-fixes.json
+python3 -m http.server 8000 &
+node tools/capture.mjs 'http://127.0.0.1:8000/compare.html?film=format/three-fixes.json' film.mp4
+```
+
+The rules for hooks, wording and layout are in [HOUSE_FORMAT.md](format/HOUSE_FORMAT.md). `capture.mjs` needs Node 22 or newer, FFmpeg and Google Chrome at its usual macOS location.
+
+## Run it in a container
+
+```bash
+docker build -t craft-library . && docker run -p 8000:8000 craft-library
+```
+
+Then open http://localhost:8000/gallery.html. The build runs the catalog tests. We haven't been able to test the container itself yet.
+
+## Notes
+
+The modules came out of larger studio projects, and `modules/provenance.json` records which. Three.js 0.188 is loaded from a public CDN. All models here are original designs.
+
+MIT licence.

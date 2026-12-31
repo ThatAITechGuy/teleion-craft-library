@@ -1,0 +1,65 @@
+{
+ "title": "Why 3D looks fake",
+ "hook": "Why does 3D look fake?",
+ "close": "Shape. Surface. Light.",
+ "credit": "Teleion Labs",
+ "shots": [
+  {
+   "seconds": 6,
+   "headline": "Fix the shape",
+   "change": "the shape",
+   "halves": [
+    {
+     "label": "Plain",
+     "model": "boxjet",
+     "surface": "own",
+     "light": "key"
+    },
+    {
+     "label": "Crafted",
+     "model": "jet",
+     "surface": "own",
+     "light": "key"
+    }
+   ]
+  },
+  {
+   "seconds": 6,
+   "headline": "Fix the surface",
+   "change": "the surface",
+   "halves": [
+    {
+     "label": "Plain",
+     "model": "jet",
+     "surface": "flat",
+     "light": "key"
+    },
+    {
+     "label": "Crafted",
+     "model": "jet",
+     "surface": "own",
+     "light": "key"
+    }
+   ]
+  },
+  {
+   "seconds": 6,
+   "headline": "Fix the light",
+   "change": "the light",
+   "halves": [
+    {
+     "label": "Plain",
+     "model": "jet",
+     "surface": "own",
+     "light": "flat"
+    },
+    {
+     "label": "Crafted",
+     "model": "jet",
+     "surface": "own",
+     "light": "key"
+    }
+   ]
+  }
+ ]
+}

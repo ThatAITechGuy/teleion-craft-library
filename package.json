@@ -1,0 +1,1 @@
+{"name":"teleion-craft-library","version":"0.1.0","private":true,"type":"module","license":"MIT","scripts":{"test":"python3 test/test.py && node test/physics.mjs"}}

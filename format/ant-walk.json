@@ -1,0 +1,79 @@
+{
+ "title": "It taught itself to walk",
+ "hook": "It taught itself to walk",
+ "close": "Nobody showed it how.",
+ "credit": "Shown 5 times slower. Teleion Labs",
+ "slow": 5,
+ "shots": [
+  {
+   "seconds": 7,
+   "headline": "45 times faster",
+   "change": "practice",
+   "halves": [
+    {
+     "label": "First try",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant",
+     "step": 0
+    },
+    {
+     "label": "After practice",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant",
+     "step": -1
+    }
+   ]
+  },
+  {
+   "seconds": 6,
+   "headline": "Then it carried a rock",
+   "change": "the load",
+   "halves": [
+    {
+     "label": "No load",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant",
+     "step": -1
+    },
+    {
+     "label": "Heavy load",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant with a heavy load",
+     "step": -1,
+     "load": true
+    }
+   ]
+  },
+  {
+   "seconds": 6,
+   "headline": "Then it lost a leg",
+   "change": "one leg",
+   "halves": [
+    {
+     "label": "Six legs",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant",
+     "step": -1
+    },
+    {
+     "label": "Five legs",
+     "model": "ant",
+     "surface": "own",
+     "light": "key",
+     "gait": "ant, front left leg lost",
+     "step": -1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "licence": "MIT",
+ "modules": [
+  {
+   "name": "Aircraft skin",
+   "file": "modules/aircraft-skin.js",
+   "what": "Panel lines, rivet rows, titanium and coated-metal textures, plus fine grain that survives close-ups.",
+   "tags": [
+    "aircraft",
+    "jet",
+    "SR-71",
+    "titanium",
+    "panel",
+    "rivet",
+    "metal",
+    "surface",
+    "texture"
+   ],
+   "use": "const s = buildAerospace2KPBR('sr71', 2048); new THREE.MeshStandardMaterial({ ...s, metalness: 1, roughness: 1 })",
+   "status": "good"
+  },
+  {
+   "name": "Car paint",
+   "file": "modules/car-paint.js",
+   "what": "Metallic flake and slight waviness under clear lacquer, with highlights that don't sparkle.",
+   "tags": [
+    "car",
+    "vehicle",
+    "racing",
+    "paint",
+    "clearcoat",
+    "reflection",
+    "surface"
+   ],
+   "use": "material.normalMap = createCarPaintMicroNormal(512); attachLeadrRoughnessBroadening(material, .5)",
+   "status": "good"
+  },
+  {
+   "name": "Wet road",
+   "file": "modules/wet-road.js",
+   "what": "A map of where puddles form on a road: standing water, damp edges and dry patches. Add a planar or screen-space reflection for true mirror puddles.",
+   "tags": [
+    "road",
+    "asphalt",
+    "wet",
+    "rain",
+    "puddle",
+    "reflection",
+    "racing",
+    "surface"
+   ],
+   "use": "const mask = createRoadPuddleMask(512) // red: water, green: damp",
+   "status": "good"
+  },
+  {
+   "name": "Contact shadow",
+   "file": "modules/contact-shadow.js",
+   "what": "Soft dark patch under a car and its four tyres, so it sits on the ground.",
+   "tags": [
+    "car",
+    "shadow",
+    "ground",
+    "floating",
+    "contact"
+   ],
+   "use": "createChassisContactShadowTexture(512)",
+   "status": "good"
+  },
+  {
+   "name": "Creased normals",
+   "file": "modules/creased-normals.js",
+   "what": "Smooths curves but keeps real edges crisp.",
+   "tags": [
+    "geometry",
+    "edge",
+    "smooth",
+    "shading",
+    "model"
+   ],
+   "use": "computeSmoothCreasedNormals(geometry, 46)",
+   "status": "good"
+  },
+  {
+   "name": "Drift car physics",
+   "file": "modules/drift-car-physics.js",
+   "what": "Arcade car handling with sliding, suspension, ramps and knock-over obstacles, at a fixed 60 steps a second.",
+   "tags": [
+    "car",
+    "racing",
+    "physics",
+    "drift",
+    "vehicle",
+    "game",
+    "handling"
+   ],
+   "use": "const w = new PhysicsSandboxWorld(); w.stepFixed({ throttle: 1, steer: .3 })",
+   "status": "good"
+  },
+  {
+   "name": "Apex jet",
+   "file": "modules/apex-jet.js",
+   "what": "A complete fictional navy jet built in code, with cockpit, landing gear and moving nozzles.",
+   "tags": [
+    "aircraft",
+    "jet",
+    "model",
+    "cockpit",
+    "fighter"
+   ],
+   "use": "buildF27ApexJet(THREE, { jet: {...}, microNormalTex })",
+   "status": "good"
+  },
+  {
+   "name": "Glaive jet",
+   "file": "models/glaive.glb",
+   "what": "One of 100 original Meridian aircraft, textured and ready to load.",
+   "tags": [
+    "aircraft",
+    "jet",
+    "model",
+    "glb"
+   ],
+   "use": "new GLTFLoader().load('models/glaive.glb')",
+   "status": "good"
+  },
+  {
+   "name": "Blocky gate",
+   "file": "modules/blocky-gate.js",
+   "what": "Scores a model from 0 to 100 for toy-like shapes and lists what to fix.",
+   "tags": [
+    "quality",
+    "blocky",
+    "low effort",
+    "check",
+    "model"
+   ],
+   "use": "const { pass, score, faults } = inspect(model)",
+   "status": "good"
+  },
+  {
+   "name": "Daylight stage",
+   "file": "modules/stage.js",
+   "what": "Same light, ground and scale every time, so models can be compared fairly.",
+   "tags": [
+    "light",
+    "studio",
+    "compare",
+    "scene"
+   ],
+   "use": "const scene = studio(renderer); scene.add(place(daylight(model)))",
+   "status": "good"
+  },
+  {
+   "name": "Side-by-side films",
+   "file": "compare.html",
+   "what": "Two halves with one camera and one clock. Renders to video with tools/capture.mjs.",
+   "tags": [
+    "video",
+    "compare",
+    "side by side",
+    "film"
+   ],
+   "use": "node tools/capture.mjs 'http://127.0.0.1:8000/compare.html?film=format/three-fixes.json' out.mp4",
+   "status": "good"
+  },
+  {
+   "name": "House format",
+   "file": "format/HOUSE_FORMAT.md",
+   "what": "One look and one voice for videos, with a script checker.",
+   "tags": [
+    "video",
+    "style",
+    "hook",
+    "format"
+   ],
+   "use": "python3 format/check.py format/three-fixes.json",
+   "status": "good"
+  },
+  {
+   "name": "GT coupe",
+   "file": "needs-work/gt-coupe.js",
+   "what": "A car built in code. The roof floats, the wing is a box and the body has gaps. Kept as a repair job.",
+   "tags": [
+    "car",
+    "racing",
+    "model"
+   ],
+   "use": "Do not use as it is.",
+   "status": "needs work"
+  },
+  {
+   "name": "Edge glare and height fog",
+   "file": "three/atmosphere.js",
+   "what": "Softens white rims on shiny edges and adds distance haze.",
+   "tags": [
+    "reflection",
+    "glare",
+    "fog",
+    "light"
+   ],
+   "use": "See the repository.",
+   "status": "good",
+   "source": "https://github.com/ThatAITechGuy/teleion-physical-realism-lab"
+  },
+  {
+   "name": "Contact shading and film finish",
+   "file": "three/cinema.js",
+   "what": "Darkens creases and grounds objects, then finishes like film.",
+   "tags": [
+    "shadow",
+    "light",
+    "film",
+    "grade"
+   ],
+   "use": "See the repository.",
+   "status": "good",
+   "source": "https://github.com/ThatAITechGuy/teleion-physical-realism-lab"
+  },
+  {
+   "name": "Ocean, cloth, fracture and flocking",
+   "file": "README.md",
+   "what": "Eight physics and graphics systems with live demos.",
+   "tags": [
+    "ocean",
+    "water",
+    "cloth",
+    "fracture",
+    "physics",
+    "game"
+   ],
+   "use": "See the repository.",
+   "status": "good",
+   "source": "https://github.com/ThatAITechGuy/teleion-rendering-systems"
+  },
+  {
+   "name": "Terrain and photo-to-3D",
+   "file": "README.md",
+   "what": "Real terrain from survey data and models from photos.",
+   "tags": [
+    "terrain",
+    "landscape",
+    "photo",
+    "model"
+   ],
+   "use": "See the repository.",
+   "status": "good",
+   "source": "https://github.com/ThatAITechGuy/teleion-strata"
+  },
+  {
+   "name": "Learning render loops",
+   "file": "README.md",
+   "what": "Renders that improve themselves against real photos.",
+   "tags": [
+    "quality",
+    "learning",
+    "render",
+    "loop"
+   ],
+   "use": "See the repository.",
+   "status": "good",
+   "source": "https://github.com/ThatAITechGuy/teleion-realism-loops"
+  }
+ ]
+}

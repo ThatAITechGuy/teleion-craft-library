@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict'; import { PhysicsSandboxWorld } from '../modules/drift-car-physics.js';
+const run = () => { const w = new PhysicsSandboxWorld(); for (let i = 0; i < 900; i++) w.stepFixed(w.computeAutopilotInput()); return JSON.stringify(w.car); }; const a = run(); assert.equal(a, run(), 'same input, same result'); const c = JSON.parse(a); assert.ok(Object.values(c).filter(v => typeof v === 'number').every(Number.isFinite)); console.log('physics ok');
