@@ -52,6 +52,14 @@ faults = check(scene, camera, pose, contracts)
 
 On an 18-shot film it took about 30 seconds and found six framing faults we had missed by eye. We then broke four shots on purpose, and it caught all four. It can't judge beauty or sense, so still watch the film.
 
+## Refuse slideshows
+
+`format/motion.py` looks at pairs of rendered frames, removes whatever a slide, zoom or turn of the picture can explain, and measures what is left. A held still and a zoomed photo both left 0.0%. Our real 3D shots left 0.3% to 6%. It needs NumPy and Pillow.
+
+```bash
+python3 format/motion.py frames plan.json
+```
+
 ## Run it in a container
 
 ```bash

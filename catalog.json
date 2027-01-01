@@ -275,6 +275,22 @@
    ],
    "use": "faults = check(scene, camera, pose, {'hook': dict(whole={'the jet': jet}, see={'the missile': (missile, .5, 250)})})",
    "status": "good"
+  },
+  {
+   "name": "Slideshow detector",
+   "file": "format/motion.py",
+   "what": "Tells real animation from a still photo that is held, slid or zoomed, and fails a film with missing frames.",
+   "tags": [
+    "video",
+    "slideshow",
+    "motion",
+    "animation",
+    "check",
+    "quality",
+    "film"
+   ],
+   "use": "python3 format/motion.py frames plan.json",
+   "status": "good"
   }
  ]
 }
