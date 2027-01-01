@@ -4,6 +4,8 @@ Tested parts for making 3D that doesn't look like stacked boxes: aircraft skin, 
 
 ![Apex jet](previews/apex-jet.png)
 
+The library has 20 modules, free to use under the MIT licence unless a module says otherwise. It also has a check that inspects each shot in the 3D scene before you render it, and a test that tells real animation from a slideshow.
+
 [Open the gallery](https://thataitechguy.github.io/teleion-craft-library/gallery.html)
 
 ## Find what you need
