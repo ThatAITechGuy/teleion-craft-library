@@ -37,6 +37,21 @@ node tools/capture.mjs 'http://127.0.0.1:8000/compare.html?film=format/three-fix
 
 The rules for hooks, wording and layout are in [HOUSE_FORMAT.md](format/HOUSE_FORMAT.md). `capture.mjs` needs Node 22 or newer, FFmpeg and Google Chrome at its usual macOS location.
 
+## Check shots before rendering
+
+`format/shotcheck.py` runs inside Blender and needs no pictures. You write a short contract for each shot:
+
+```python
+contracts = {"hook": dict(
+    whole={"the jet": jet},                      # never cut off by the frame
+    see={"the smoke trail": (trail, .5, 250)},   # at least half visible, 250 pixels long
+    clear={"the jet": jet},                      # not behind the captions
+    fact={"more than two miles away": lambda: distance() > 3704})}
+faults = check(scene, camera, pose, contracts)
+```
+
+On an 18-shot film it took about 30 seconds and found six framing faults we had missed by eye. We then broke four shots on purpose, and it caught all four. It can't judge beauty or sense, so still watch the film.
+
 ## Run it in a container
 
 ```bash

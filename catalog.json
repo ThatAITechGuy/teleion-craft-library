@@ -259,6 +259,22 @@
    "use": "See the repository.",
    "status": "good",
    "source": "https://github.com/ThatAITechGuy/teleion-realism-loops"
+  },
+  {
+   "name": "Shot contracts",
+   "file": "format/shotcheck.py",
+   "what": "Checks a Blender film before rendering: is the subject whole, can the thing being talked about be seen, is it clear of the captions, does it match the facts?",
+   "tags": [
+    "video",
+    "check",
+    "quality",
+    "film",
+    "blender",
+    "camera",
+    "render"
+   ],
+   "use": "faults = check(scene, camera, pose, {'hook': dict(whole={'the jet': jet}, see={'the missile': (missile, .5, 250)})})",
+   "status": "good"
   }
  ]
 }
