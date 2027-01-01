@@ -11,6 +11,7 @@ Every rule here exists because a finished-looking shot once broke it:
 
     from shotcheck import check
     faults = check(scene, camera, pose, contracts)     # pose(shot, u) puts the scene at moment u (0..1)
+    report(faults)                                     # prints SHOTCHECK PASS, or every fault
 """
 import math
 from mathutils import Vector
@@ -76,3 +77,8 @@ def check(scene, cam, pose, contracts, frames=None):
                 j = math.hypot((q[1][0] - q[0][0]) * scene.render.resolution_x, (q[1][1] - q[0][1]) * scene.render.resolution_y)
                 if j > c.get("jump", 45): bad(k / (n - 1), f"{name} moves {j:.0f} pixels in one frame"); break
     return faults
+def report(faults):
+    """Print the result. Other tools look for the exact words SHOTCHECK PASS, so don't change them."""
+    print("SHOTCHECK PASS" if not faults else f"SHOTCHECK FAIL: {len(faults)} faults", flush=True)
+    for f in faults: print("SHOTCHECK  -", f, flush=True)
+    return not faults
