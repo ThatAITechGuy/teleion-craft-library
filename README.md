@@ -73,3 +73,13 @@ Then open http://localhost:8000/gallery.html. The build runs the catalog tests. 
 The modules came out of larger studio projects, and `modules/provenance.json` records which. Three.js 0.188 is loaded from a public CDN. All models here are original designs.
 
 MIT licence.
+
+## Findings
+
+Short pages with what we measured while making films with this library:
+
+- [Saw-tooth shadows far from the scene's centre](findings/far-from-centre.md)
+- [Telling animation from a slideshow](findings/slideshow-or-animation.md)
+- [Where computed in-between frames break](findings/in-between-frames.md)
+- [The folded landing pose inside NASA's rover model](findings/nasa-rover-folded-pose.md)
+- [What outside reviewers caught after our checks passed](findings/outside-reviewers.md)

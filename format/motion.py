@@ -26,11 +26,14 @@ def left_over(a, b):
 def faults(folder, plan, need=.0015):
     out = []
     for s in plan["shots"]:
-        F = sorted(glob.glob(f"{folder}/{s['name']}_[0-9]*.png")); n = s["frames"]
+        F = sorted(glob.glob(f"{folder}/{s['name']}_[0-9]*.[pj][np]g")); n = s["frames"]
         if len(F) < n: out.append(f"{s['name']}: {len(F)} of {n} frames exist. Render the rest; never hold a picture to fill the gap."); continue
         g = max(1, round(s["fps"] * .5)); I = [load(F[i]) for i in np.linspace(0, n - 1 - g, 4).astype(int)]; K = [load(F[i + g]) for i in np.linspace(0, n - 1 - g, 4).astype(int)]; L = [left_over(a, b) for a, b in zip(I, K)]; inside, change = max(q[0] for q in L), max(q[1] for q in L)
         if change < .0008: out.append(f"{s['name']}: nothing changes. This is a held still.")
         elif inside < need: out.append(f"{s['name']}: only the camera moves ({inside:.1%} of the picture changes by itself). This is a photo being slid or zoomed.")
     return out
+def notes(plan, play=24):
+    """Not a fault, but look closely: computed in-between frames tear needles, lamps, flames and anything that blinks."""
+    return [f"{s['name']}: {s['fps']} real frames a second, played at {play}. Check blinking and fast parts, or render every frame." for s in plan["shots"] if s["fps"] < play]
 if __name__ == "__main__":
-    f = faults(sys.argv[1], json.load(open(sys.argv[2]))); print("MOTION PASS" if not f else f"MOTION FAIL: {len(f)} faults"); [print("MOTION  -", x) for x in f]; sys.exit(bool(f))
+    f = faults(sys.argv[1], json.load(open(sys.argv[2]))); print("MOTION PASS" if not f else f"MOTION FAIL: {len(f)} faults"); [print("MOTION  -", x) for x in f]; [print("MOTION  note -", x) for x in notes(json.load(open(sys.argv[2])))]; sys.exit(bool(f))
